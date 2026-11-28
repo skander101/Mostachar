@@ -1,0 +1,21 @@
+PROJET - à valider
+{# Variables: titre, contexte, contraintes, passages #}
+{# titre: intitulé du projet de document #}
+{# contexte: faits et éléments de cadrage fournis par l'utilisateur #}
+{# contraintes: limites juridiques, délais et formats imposés #}
+{# passages: références juridiques récupérées par le RAG #}
+Rédige en français un projet de document structuré intitulé « {{ titre }} ».
+Appuie-toi sur le contexte et les contraintes ci-dessous, ainsi que sur les passages juridiques.
+Ne prend aucune décision juridique définitive : produit un projet à valider par un humain.
+Ne calcule aucun délai ni pénalité : ces calculs restent déterministes et externes au modèle.
+
+Contexte : {{ contexte }}
+
+Contraintes : {{ contraintes }}
+
+Passages de référence :
+{% for passage in passages -%}
+[{{ loop.index }}] {{ passage.article or "sans article" }} — {{ passage.text }} ({{ passage.link or "sans lien" }})
+{% else %}
+Aucun passage de référence.
+{% endfor %}

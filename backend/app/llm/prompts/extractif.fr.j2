@@ -1,0 +1,16 @@
+PROJET - à valider
+{# Variables: question, passages #}
+{# question: question d'origine #}
+{# passages: liste de dictionnaires text/article/section/source/link/score avec texte, article, lien et score #}
+MODE EXTRACTIF : aucun modèle génératif utilisé. Passages sources classés par pertinence.
+
+Question : {{ question }}
+{% if passages %}
+{% for passage in passages -%}
+[{{ loop.index }}] Article : {{ passage.article or "non précisé" }} | Section : {{ passage.section or "non précisée" }} | Source : {{ passage.source or "inconnue" }} | Lien : {{ passage.link or "aucun" }} | Score : {{ "%.3f"|format(passage.score) }}
+{{ passage.text }}
+
+{% endfor %}
+{% else %}
+Aucun passage récupéré.
+{% endif %}

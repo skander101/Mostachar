@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mostachar — IA locale</title>
+    <link rel="stylesheet" href="/front/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <strong>Mostachar</strong>
+      <span id="ai-badge" class="badge badge-loading" role="status">IA : vérification…</span>
+    </header>
+
+    <div id="mock-banner" class="banner" hidden>
+      Mode mock actif : aucune réponse générée par un modèle. Les réponses sont déterministes et
+      construites à partir des passages récupérés. À valider avant tout usage.
+    </div>
+
+    <main>
+      <section>
+        <h1>Assistant juridique local</h1>
+        <form id="chat-form">
+          <label for="question">Question</label>
+          <textarea id="question" rows="4" required></textarea>
+          <button type="submit">Interroger</button>
+        </form>
+        <pre id="answer" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <script src="/front/app.js"></script>
+  </body>
+</html>

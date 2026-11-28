@@ -1,0 +1,16 @@
+PROJET - à valider
+{# Variables: offres, criteres #}
+{# offres: liste de dictionnaires nom/prix/delai/conformite #}
+{# criteres: critères d'analyse définis par l'utilisateur #}
+Analyse en français les offres ci-dessous au regard des critères fournis.
+Présente les forces et les réserves de chaque offre sans arbitrer à la place du service juridique.
+Ne recalcule aucun total, délai ou pénalité : ces calculs sont déterministes et réalisés hors du modèle.
+
+Critères : {{ criteres }}
+
+Offres :
+{% for offre in offres -%}
+- Nom : {{ offre.nom }} | Prix : {{ offre.prix }} | Délai : {{ offre.delai }} | Conformité : {{ offre.conformite }}
+{% else %}
+Aucune offre fournie.
+{% endfor %}

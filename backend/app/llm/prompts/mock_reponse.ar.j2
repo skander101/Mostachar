@@ -1,0 +1,18 @@
+PROJET - à valider
+{# Variables: question, passages #}
+{# question: السؤال الأصلي #}
+{# passages: liste de dictionnaires text/article/section/source/link/score #}
+[MODE MOCK] لا يوجد نموذج محلي محمل : إجابة حتمية مبنية على المقاطع المسترجعة.
+
+السؤال : {{ question }}
+{% if passages %}
+المقاطع المستخدمة (حسب الترتيب) :
+{% for passage in passages -%}
+{{ loop.index }}. المادة {{ passage.article or "غير محدد" }} — القسم {{ passage.section or "غير محدد" }} — المصدر {{ passage.source or "غير معروف" }} — النتيجة {{ "%.3f"|format(passage.score) }}
+   {{ passage.text }}
+   الرابط : {{ passage.link or "لا يوجد" }}
+{% endfor %}
+{% else %}
+لم يتم استرجاع أي مقطع : لا يمكن تقديم إجابة قانونية في وضع المحاكاة.
+{% endif %}
+إجابة يجب التحقق من طرف الإنسان قبل أي استخدام.

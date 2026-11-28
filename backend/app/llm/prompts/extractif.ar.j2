@@ -1,0 +1,16 @@
+PROJET - à valider
+{# Variables: question, passages #}
+{# question: السؤال الأصلي #}
+{# passages: liste de dictionnaires text/article/section/source/link/score #}
+الوضع الاستخراجي : لم يتم استخدام أي نموذج توليدي. المقاطع المصنفة حسب الصلة.
+
+السؤال : {{ question }}
+{% if passages %}
+{% for passage in passages -%}
+[{{ loop.index }}] المادة : {{ passage.article or "غير محدد" }} | القسم : {{ passage.section or "غير محدد" }} | المصدر : {{ passage.source or "غير معروف" }} | الرابط : {{ passage.link or "لا يوجد" }} | النتيجة : {{ "%.3f"|format(passage.score) }}
+{{ passage.text }}
+
+{% endfor %}
+{% else %}
+لم يتم استرجاع أي مقطع.
+{% endif %}

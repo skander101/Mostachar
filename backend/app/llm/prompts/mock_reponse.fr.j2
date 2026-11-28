@@ -1,0 +1,18 @@
+PROJET - à valider
+{# Variables: question, passages #}
+{# question: question d'origine #}
+{# passages: liste de dictionnaires text/article/section/source/link/score #}
+[MODE MOCK] Aucun modèle local n'est chargé : réponse déterministe à partir des passages récupérés.
+
+Question : {{ question }}
+{% if passages %}
+Passages utilisés (ordre de pertinence) :
+{% for passage in passages -%}
+{{ loop.index }}. Article {{ passage.article or "non précisé" }} — section {{ passage.section or "non précisée" }} — source {{ passage.source or "inconnue" }} — score {{ "%.3f"|format(passage.score) }}
+   {{ passage.text }}
+   Lien : {{ passage.link or "aucun" }}
+{% endfor %}
+{% else %}
+Aucun passage récupéré : aucune réponse juridique ne peut être proposée en mode mock.
+{% endif %}
+Réponse à valider par un humain avant tout usage.

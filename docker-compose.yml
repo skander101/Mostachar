@@ -1,0 +1,32 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://mostachar:mostachar@db:5432/mostachar
+    depends_on:
+      - db
+
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: mostachar
+      POSTGRES_USER: mostachar
+      POSTGRES_PASSWORD: mostachar
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  ollama:
+    profiles:
+      - llm
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  pgdata:
+  ollama:

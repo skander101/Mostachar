@@ -1,0 +1,16 @@
+PROJET - à valider
+{# Variables: offres, criteres #}
+{# offres: liste de dictionnaires nom/prix/delai/conformite #}
+{# criteres: معايير التحليل المحددة من طرف المستخدم #}
+حلل بالعربية العروض أدناه وفق المعايير المقدمة.
+اعرض نقاط القوة والتحفظات لكل عرض دون أن تحل محل المصلحة القانونية في القرار.
+لا تعيد حساب أي مجموع أو أجل أو جزاءة: الحسابات حتمية وتتم خارج النموذج.
+
+المعايير : {{ criteres }}
+
+العروض :
+{% for offre in offres -%}
+- الاسم : {{ offre.nom }} | السعر : {{ offre.prix }} | الأجل : {{ offre.delai }} | المطابقة : {{ offre.conformite }}
+{% else %}
+لم يتم تقديم أي عرض.
+{% endfor %}
